@@ -1,0 +1,36 @@
+name: Package Dify plugin
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download Dify plugin CLI
+        run: |
+          curl -sSL -o "$RUNNER_TEMP/dify" https://github.com/langgenius/dify-plugin-daemon/releases/latest/download/dify-plugin-linux-amd64
+          chmod +x "$RUNNER_TEMP/dify"
+          "$RUNNER_TEMP/dify" version
+      - name: Package
+        run: |
+          VERSION=$(grep -m1 '^version:' manifest.yaml | awk '{print $2}')
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          cd ..
+          "$RUNNER_TEMP/dify" plugin package ./$(basename "$GITHUB_WORKSPACE") -o "$RUNNER_TEMP/microlab_tools-$VERSION.difypkg"
+          ls -la "$RUNNER_TEMP"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: difypkg
+          path: ${{ runner.temp }}/microlab_tools-${{ env.VERSION }}.difypkg
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ env.VERSION }}
+          name: microlab_tools ${{ env.VERSION }}
+          files: ${{ runner.temp }}/microlab_tools-${{ env.VERSION }}.difypkg
