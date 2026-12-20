@@ -1,0 +1,22 @@
+identity:
+  name: validate_emails
+  author: dealerstealer
+  label:
+    en_US: Validate emails
+description:
+  human:
+    en_US: Check email syntax, MX records, disposable and role addresses, typo suggestions (gmial.com -> gmail.com) and a verdict. About $0.0002 per email.
+  llm: Validate email addresses (syntax, MX records, disposable or role domain, typo suggestion) and return a verdict valid, risky or invalid for each. Use before saving leads or sending email.
+parameters:
+  - name: emails
+    type: string
+    required: true
+    label:
+      en_US: Emails
+    human_description:
+      en_US: Email addresses separated by commas or new lines (max 25).
+    llm_description: Email addresses, comma or newline separated.
+    form: llm
+extra:
+  python:
+    source: tools/validate_emails.py

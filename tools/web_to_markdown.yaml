@@ -1,0 +1,49 @@
+identity:
+  name: web_to_markdown
+  author: dealerstealer
+  label:
+    en_US: Web page to Markdown
+description:
+  human:
+    en_US: Fetch web pages and return clean Markdown (title, language, date), optionally split into RAG chunks. About $0.0003 per page.
+  llm: Fetch one or more web pages and return clean Markdown without menus or ads, plus title and language. Use when you need to read a web page. Optionally split into chunks for a knowledge base.
+parameters:
+  - name: urls
+    type: string
+    required: true
+    label:
+      en_US: URLs
+    human_description:
+      en_US: One or more page URLs, separated by commas or new lines (max 25).
+    llm_description: Page URLs, comma or newline separated.
+    form: llm
+  - name: mode
+    type: select
+    required: false
+    default: article
+    options:
+      - value: article
+        label:
+          en_US: Main article only
+      - value: full
+        label:
+          en_US: Whole page
+    label:
+      en_US: Mode
+    human_description:
+      en_US: Keep only the main content or the whole page.
+    form: form
+  - name: chunk_size
+    type: number
+    required: false
+    default: 0
+    min: 0
+    max: 20000
+    label:
+      en_US: Chunk size
+    human_description:
+      en_US: 0 = whole page; e.g. 2000 to split into ~2000-character chunks for RAG.
+    form: form
+extra:
+  python:
+    source: tools/web_to_markdown.py
