@@ -1,0 +1,34 @@
+version: 0.0.1
+type: plugin
+author: dealerstealer
+name: microlab_tools
+label:
+  en_US: Micro-API Lab Tools
+description:
+  en_US: Read web pages as clean Markdown, extract text from PDFs and validate email addresses (MX, disposable, typos). Pay-per-use via your Apify token.
+icon: icon.svg
+resource:
+  memory: 268435456
+  permission:
+    tool:
+      enabled: false
+plugins:
+  tools:
+    - provider/microlab.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: 1.0.0
+network:
+  domains:
+    - api.apify.com
+created_at: 2026-12-20T00:00:00Z
+privacy: PRIVACY.md
+repo: https://github.com/dealerstealer/microlab-dify-plugin
+verified: false
