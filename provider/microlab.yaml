@@ -1,0 +1,30 @@
+identity:
+  author: dealerstealer
+  name: microlab_tools
+  label:
+    en_US: Micro-API Lab Tools
+  description:
+    en_US: Web page to Markdown, PDF to text and email validation for your agents and workflows.
+  icon: icon.svg
+  tags:
+    - utilities
+    - productivity
+    - search
+credentials_for_provider:
+  apify_api_token:
+    type: secret-input
+    required: true
+    label:
+      en_US: Apify API token
+    placeholder:
+      en_US: apify_api_...
+    help:
+      en_US: Free Apify account includes monthly credit. Copy the token from Apify Console > Settings > API & Integrations.
+    url: https://console.apify.com/settings/integrations
+tools:
+  - tools/web_to_markdown.yaml
+  - tools/pdf_to_text.yaml
+  - tools/validate_emails.yaml
+extra:
+  python:
+    source: provider/microlab.py
