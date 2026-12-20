@@ -1,0 +1,8 @@
+{
+  "name": "validate_emails",
+  "description": "Validate emails: syntax, MX records, disposable/role domain, typo suggestion; verdict valid/risky/invalid. Use before saving leads.",
+  "color": "linear-gradient(rgb(15,118,110), rgb(20,184,166))",
+  "iconSrc": "",
+  "schema": "[{\"id\": 0, \"property\": \"emails\", \"description\": \"Email addresses, comma separated\", \"type\": \"string\", \"required\": true}]",
+  "func": "const token = $vars.APIFY_API_TOKEN;\nif (!token) return 'Set the Flowise variable APIFY_API_TOKEN (Apify Console > Settings > API & Integrations).';\nconst list = (v) => String(v || '').split(/[\\n,]+/).map(s => s.trim()).filter(Boolean).slice(0, 25);\nconst res = await fetch('https://api.apify.com/v2/acts/dealerstealer~email-validator-mx-check/run-sync-get-dataset-items?timeout=220', {\n  method: 'POST',\n  headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },\n  body: JSON.stringify({ emails: list($emails), dedupe: true })\n});\nif (!res.ok) return 'Apify error HTTP ' + res.status + ': ' + (await res.text()).slice(0, 300);\nconst items = await res.json();\nreturn items.map(i => i.email + ': ' + i.verdict + (i.reason ? ' - ' + i.reason : '') + (i.didYouMean ? ' (did you mean ' + i.didYouMean + '?)' : '')).join('\\n');"
+}
